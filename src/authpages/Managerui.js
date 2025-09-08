@@ -2,7 +2,7 @@ import React, { useState, useEffect,useCallback } from 'react';
 import jsPDF from 'jspdf'; // Use default import
 import autoTable from 'jspdf-autotable';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
-import { TrendingUp,ArrowLeft, TrendingDown,Loader2,Truck,ChevronsRight,Scale,DollarSign,Eye, Package,Ship,FileText,RefreshCw, Download,FileDown, FileUp,Filter, Calendar, Settings,Trash2, Settings2,ChevronRight, AlertTriangle, CheckCircle, Plus, Menu, X, Home, BarChart3, ShoppingCart, Globe, Users, Bell, Search, ChevronLeft, Car } from 'lucide-react';
+import { TrendingUp,ArrowLeft, TrendingDown,Megaphone,Loader2,FileSpreadsheet,LogOut,Truck,ChevronsRight,Scale,DollarSign,Eye, Package,Ship,FileText,RefreshCw, Download,FileDown, FileUp,Filter, Calendar, Settings,Trash2, Settings2,ChevronRight, AlertTriangle, CheckCircle, Plus, Menu, X, Home, BarChart3, ShoppingCart, Globe, Users, Bell, Search, ChevronLeft, Car } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const exportToExcel = (data, fileName) => {
@@ -982,7 +982,7 @@ const formatCurrency = (num) => {
     <div className="space-y-6">
       <div className="flex justify-between items-center mb-4">
       
-        <div className="flex gap-2">
+        {/* <div className="flex gap-2">
           <button
             onClick={generateAllProjectsPDF}
             className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-medium transition-colors inline-flex items-center gap-2"
@@ -990,13 +990,13 @@ const formatCurrency = (num) => {
             <span>📄</span>
             <span>Export All PDF</span>
           </button>
-        </div>
+        </div> */}
       </div>
 
       
       <div className="max-w-7xl mx-auto p-6 bg-white shadow-lg rounded-xl">
         <h2 className="text-2xl font-bold mb-4 text-gray-700">
-          {searchTerm ? 'Search Results' : 'Top 5 Recent Updates'}
+          {searchTerm ? 'Search Results' : 'Recent Updates'}
         </h2>
         <div className="mb-6">
           <input
@@ -1077,8 +1077,6 @@ const formatCurrency = (num) => {
           );
         })()}
       </div>
-
-      Individual Project Sections
       {Object.entries(groupedProjects).map(([project_id, milestones]) => (
         <div key={project_id} className="mb-10">
           <div className="bg-white shadow rounded-lg p-6">
@@ -3071,20 +3069,38 @@ const renderSuppliers = () => {
           })}
         </nav>
 
-        User section
-        {!sidebarCollapsed && (
-          <div className="border-t border-gray-200 p-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                <span className="text-gray-600 font-medium text-sm">JD</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 truncate">John Doe</p>
-                <p className="text-xs text-gray-500 truncate">Cost Analyst</p>
-              </div>
-            </div>
-          </div>
-        )}
+       {/* User section */}
+{!sidebarCollapsed && (
+  <div className="border-t border-gray-200 p-4">
+    <div className="flex items-center space-x-3">
+      {/* Optional Avatar */}
+      <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-white font-bold">
+        M
+      </div>
+
+      {/* Name & Role */}
+      <div className="flex flex-col">
+        <p className="text-sm font-semibold text-gray-900 truncate">MANAGER</p>
+        <p className="text-xs text-gray-500">Role</p>
+      </div>
+    </div>
+
+    {/* Logout Button */}
+    <button
+      onClick={() => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+        window.location.href = "/login";
+      }}
+      className="mt-4 w-full flex items-center justify-center space-x-2 bg-red-500 text-white text-sm py-2 px-3 rounded-md hover:bg-red-600 transition"
+    >
+      <LogOut className="w-4 h-4" />
+      <span>Logout</span>
+    </button>
+  </div>
+)}
+
       </div>
     </>
   );
@@ -3122,24 +3138,50 @@ const renderSuppliers = () => {
                 </div>
               </div>
 
-              <div className="flex items-center space-x-4">
-                
-                
-                <button className="p-2 rounded-md hover:bg-gray-100 relative">
-                  <Bell className="w-5 h-5 text-gray-600" />
-                  <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                </button>
-                
-                <select 
-                  value={dateRange} 
-                  onChange={(e) => setDateRange(e.target.value)}
-                  className="border border-gray-300 rounded-md px-3 py-2"
-                >
-                  <option value="monthly">Monthly</option>
-                  <option value="quarterly">Quarterly</option>
-                  <option value="yearly">Yearly</option>
-                </select>
-              </div>
+<div className="flex items-center space-x-4 mt-3">
+  {/* Project RFA Button */}
+  <button
+    onClick={() => {
+      window.location.href = "/rfa";
+    }}
+    className="flex items-center space-x-2 bg-blue-500 text-white text-sm py-2 px-3 rounded-md hover:bg-blue-600 shadow-md"
+  >
+    <FileSpreadsheet className="w-4 h-4" />
+    <span>Project RFA</span>
+  </button>
+
+  {/* BOM RFA Button */}
+  <button
+    onClick={() => {
+      window.location.href = "/bomrfa";
+    }}
+    className="flex items-center space-x-2 bg-green-500 text-white text-sm py-2 px-3 rounded-md hover:bg-green-600 shadow-md"
+  >
+    <FileSpreadsheet className="w-4 h-4" />
+    <span>BOM RFA</span>
+  </button>
+{/* 
+  Notification Button
+  <button className="p-2 rounded-md hover:bg-gray-100 relative">
+    <Bell className="w-5 h-5 text-gray-600" />
+    <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+  </button> */}
+
+  {/* Logout Button */}
+  <button
+    onClick={() => {
+      localStorage.removeItem("token");
+      localStorage.removeItem("username");
+      localStorage.removeItem("role");
+      window.location.href = "/login";
+    }}
+    className="flex items-center space-x-2 bg-red-500 text-white text-sm py-2 px-3 rounded-md hover:bg-red-600 shadow-md"
+  >
+    <LogOut className="w-4 h-4" />
+    <span>Logout</span>
+  </button>
+</div>
+
             </div>
           </div>
         </div>

@@ -29,7 +29,7 @@ const Login = ({ setAuth }) => {
 
       // Save token, role, username
       localStorage.setItem("token", data.token);
-      localStorage.setItem("role", data.role);      // ALL CAPS from backend
+      localStorage.setItem("role", data.role);
       localStorage.setItem("username", data.username);
 
       setAuth({
@@ -52,49 +52,94 @@ const Login = ({ setAuth }) => {
     }
   };
 
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-gray-100">
-      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
-        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Login</h2>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    handleLogin();
+  };
 
-        <div className="mb-4">
-          <label htmlFor="username" className="block text-gray-700 text-sm font-bold mb-2">
-            Username
-          </label>
+  return (
+    <div
+      className="flex items-center justify-center min-h-screen relative"
+      style={{
+        backgroundImage: "url('https://www.motorbiscuit.com/wp-content/uploads/2023/03/Kia-logo-.jpg')",
+        backgroundSize: 'cover',
+        backgroundPosition: 'center'
+      }}
+    >
+      {/* CostEdge Logo in top left */}
+      <div className="absolute top-6 left-6">
+        <h1 className="text-4xl font-bold text-white bg-black bg-opacity-30 px-4 py-2 rounded-lg backdrop-blur-sm">
+          ᴄᴏsᴛᴇᴅɢᴇ
+        </h1>
+      </div>
+
+      
+
+      <form onSubmit={handleSubmit} className="p-8 w-full max-w-sm">
+        <div className="mb-6 relative">
           <input
             id="username"
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            placeholder="Enter your username"
-            className="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+            className="w-full py-3 px-4 bg-transparent border border-white border-opacity-50 rounded text-white focus:outline-none focus:border-white focus:bg-black focus:bg-opacity-30 peer transition-all duration-300"
+            required
           />
-        </div>
-
-        <div className="mb-6">
-          <label htmlFor="password" className="block text-gray-700 text-sm font-bold mb-2">
-            Password
+          <label 
+            htmlFor="username"
+            className={`absolute left-4 transition-all duration-300 pointer-events-none ${
+              username 
+                ? 'text-xs -top-2 bg-black bg-opacity-50 px-1 rounded text-white' 
+                : 'text-white text-opacity-70 top-3 peer-focus:text-xs peer-focus:-top-2 peer-focus:bg-black peer-focus:bg-opacity-50 peer-focus:px-1 peer-focus:rounded peer-focus:text-white'
+            }`}
+          >
+            Username
           </label>
+        </div>
+        
+        <div className="mb-6 relative">
           <input
             id="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            className="shadow border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:shadow-outline"
+            className="w-full py-3 px-4 bg-transparent border border-white border-opacity-50 rounded text-white focus:outline-none focus:border-white focus:bg-black focus:bg-opacity-30 peer transition-all duration-300"
+            required
           />
+          <label 
+            htmlFor="password"
+            className={`absolute left-4 transition-all duration-300 pointer-events-none ${
+              password 
+                ? 'text-xs -top-2 bg-black bg-opacity-50 px-1 rounded text-white' 
+                : 'text-white text-opacity-70 top-3 peer-focus:text-xs peer-focus:-top-2 peer-focus:bg-black peer-focus:bg-opacity-50 peer-focus:px-1 peer-focus:rounded peer-focus:text-white'
+            }`}
+          >
+            Password
+          </label>
         </div>
-
-        <button
-          onClick={handleLogin}
+        
+        <button 
+          type="submit"
           disabled={loading}
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full"
+          className="w-full py-3 px-4 bg-transparent border border-white border-opacity-50 rounded text-white hover:bg-white hover:bg-opacity-20 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
-          {loading ? "Logging in..." : "Login"}
+          {loading ? "Logging in..." : "SIGN IN"}
         </button>
-
-        {error && <p className="text-red-500 text-xs italic mt-4 text-center">{error}</p>}
-      </div>
+        
+        {error && (
+          <div className="mt-4 p-3 bg-red-500 bg-opacity-20 border border-red-500 border-opacity-50 rounded">
+            <p className="text-red-200 text-sm text-center">{error}</p>
+          </div>
+        )}
+        
+        <div className="flex justify-between items-center mt-4 text-white text-opacity-70 text-sm">
+          <label className="flex items-center cursor-pointer">
+            <input type="checkbox" className="mr-2" />
+            Remember Me
+          </label>
+   
+        </div>
+      </form>
     </div>
   );
 };

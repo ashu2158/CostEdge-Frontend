@@ -2,7 +2,7 @@ import React, { useState, useEffect,useCallback } from 'react';
 import jsPDF from 'jspdf'; // Use default import
 import autoTable from 'jspdf-autotable';
 import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell, AreaChart, Area } from 'recharts';
-import { TrendingUp,ArrowLeft, TrendingDown,Loader2,Truck,ChevronsRight,Scale,DollarSign,Eye, Package,Ship,FileText,RefreshCw, Download,FileDown, FileUp,Filter, Calendar, Settings,Trash2, Settings2,ChevronRight, AlertTriangle, CheckCircle, Plus, Menu, X, Home, BarChart3, ShoppingCart, Globe, Users, Bell, Search, ChevronLeft, Car } from 'lucide-react';
+import { TrendingUp,ArrowLeft,LogOut, TrendingDown,Loader2,Truck,ChevronsRight,Scale,DollarSign,Eye, Package,Ship,FileText,RefreshCw, Download,FileDown, FileUp,Filter, Calendar, Settings,Trash2, Settings2,ChevronRight, AlertTriangle, CheckCircle, Plus, Menu, X, Home, BarChart3, ShoppingCart, Globe, Users, Bell, Search, ChevronLeft, Car, IndianRupeeIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const exportToExcel = (data, fileName) => {
@@ -25,7 +25,7 @@ const ImpactDisplay = ({ impact }) => {
     const isIncrease = impact > 0;
     const isDecrease = impact < 0;
     const colorClass = isIncrease ? 'text-red-600' : isDecrease ? 'text-green-600' : 'text-gray-500';
-    return <span className={`font-semibold ${colorClass}`}>{isIncrease ? '▲' : isDecrease ? '▼' : ''} ${Math.abs(impact).toFixed(2)}</span>;
+    return <span className={`font-semibold ${colorClass}`}>{isIncrease ? '▲' : isDecrease ? '▼' : ''} ₹{Math.abs(impact).toFixed(2)}</span>;
 };
 
 const LoadingSpinner = () => (
@@ -484,7 +484,7 @@ console.log('Total milestonesVariance:', milestonesVariance);
           title="Total Project Cost" 
           value={`₹${(metrics.totalProjectCost / 100000).toFixed(1)}L`} 
           change={parseFloat(calculateChange(metrics.totalProjectCost))} 
-          icon={DollarSign} 
+          icon={IndianRupeeIcon} 
           color="blue" 
         />
         <MetricCard 
@@ -992,21 +992,13 @@ const formatCurrency = (num) => {
         </div>
         
         {/* Global Actions */}
-        <div className="flex gap-2">
-          <button
-            onClick={generateAllProjectsPDF}
-            className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-medium transition-colors inline-flex items-center gap-2"
-          >
-            <span>📄</span>
-            <span>Export All PDF</span>
-          </button>
-        </div>
+        
       </div>
 
       
       <div className="max-w-7xl mx-auto p-6 bg-white shadow-lg rounded-xl">
         <h2 className="text-2xl font-bold mb-4 text-gray-700">
-          {searchTerm ? 'Search Results' : 'Top 5 Recent Updates'}
+          {searchTerm ? 'Search Results' : 'Recent Updates'}
         </h2>
         <div className="mb-6">
           <input
@@ -1228,7 +1220,7 @@ const ImpactDisplay = ({ impact }) => {
     const isIncrease = impact > 0;
     const isDecrease = impact < 0;
     const colorClass = isIncrease ? 'text-red-600' : isDecrease ? 'text-green-600' : 'text-gray-500';
-    return <span className={`font-semibold ${colorClass}`}>{isIncrease ? '▲' : isDecrease ? '▼' : ''} ${Math.abs(impact).toFixed(2)}</span>;
+    return <span className={`font-semibold ${colorClass}`}>{isIncrease ? '▲' : isDecrease ? '▼' : ''} ₹{Math.abs(impact).toFixed(2)}</span>;
 };
 
 const LoadingSpinner = () => (
@@ -1349,7 +1341,7 @@ const BOMDashboardView = ({ onNavigate, bomData, setBomData }) => {
                     <table className="w-full min-w-[1024px]">
                         <thead className="bg-gray-200">
                             <tr>
-                                {['#', 'MODEL', 'EFFECTIVE DATE', 'PART NUMBER', 'PART NAME', 'CHANGE TYPE', 'OLD COST', 'NEW COST', 'IMPACT', 'STATUS', 'SUPPLIER', 'DEPARTMENT', 'DOCUMENTS'].map(h => 
+                                {['#', 'MODEL', 'EFFECTIVE DATE', 'PART NUMBER', 'PART NAME','Quantity', 'CHANGE TYPE', 'OLD COST', 'NEW COST', 'IMPACT', 'STATUS', 'SUPPLIER', 'DEPARTMENT', 'DOCUMENTS'].map(h => 
                                     <th key={h} className="px-3 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">{h}</th>
                                 )}
                             </tr>
@@ -1362,9 +1354,10 @@ const BOMDashboardView = ({ onNavigate, bomData, setBomData }) => {
                                     <td className="px-3 py-3 text-sm text-gray-900 whitespace-nowrap">{item.effectiveDate}</td>
                                     <td className="px-3 py-3 text-sm text-gray-500 font-mono">{item.partNumber}</td>
                                     <td className="px-3 py-3 text-sm text-gray-900 font-semibold max-w-xs truncate">{item.partName}</td>
+                                    <td className='px-3 py-3 text-sm text-gray-900 font-semibold max-w-xs truncate'>{item.quantity}</td>
                                     <td className="px-3 py-3 text-sm text-gray-500">{item.changeType}</td>
-                                    <td className="px-3 py-3 text-sm text-gray-500 text-right">${item.oldCost.toFixed(2)}</td>
-                                    <td className="px-3 py-3 text-sm text-gray-500 text-right">${item.newCost.toFixed(2)}</td>
+                                    <td className="px-3 py-3 text-sm text-gray-500 text-right">₹{item.oldCost.toFixed(2)}</td>
+                                    <td className="px-3 py-3 text-sm text-gray-500 text-right">₹{item.newCost.toFixed(2)}</td>
                                     <td className="px-3 py-3 text-sm"><ImpactDisplay impact={item.impact} /></td>
                                     <td className="px-3 py-3 text-sm"><StatusBadge status={item.status} /></td>
                                     <td className="px-3 py-3 text-sm text-gray-500 max-w-xs truncate">{item.supplier}</td>
@@ -1393,9 +1386,14 @@ const BOMDashboardView = ({ onNavigate, bomData, setBomData }) => {
 // --- View 2: BOM Multi-Add Form View ---
 const AddBOMFormView = ({ onNavigate, onDataUpdate }) => {
     const createNewRow = () => ({
-        id: Date.now() + Math.random(), model: '', partName: '', partNumber: '', oldCost: '', newCost: '', supplier: '',
-        effectiveDate: '', changeType: BomChangeType[0], status: BomChangeStatus[0], department: '', remarks: ''
+        id: Date.now() + Math.random(),
+        model: '', partName: '', partNumber: '',
+        oldCost: '', newCost: '', quantity: 1,
+        supplier: '', effectiveDate: '',
+        changeType: BomChangeType[0], status: BomChangeStatus[0],
+        department: '', remarks: ''
     });
+
     const [rows, setRows] = useState([createNewRow()]);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState(null);
@@ -1404,16 +1402,16 @@ const AddBOMFormView = ({ onNavigate, onDataUpdate }) => {
         e.preventDefault();
         setIsSubmitting(true);
         setError(null);
-        
-        const submissionData = rows.map(({ id, ...rest }) => ({ 
-            ...rest, 
-            oldCost: parseFloat(rest.oldCost) || 0, 
-            newCost: parseFloat(rest.newCost) || 0, 
-            impact: (parseFloat(rest.newCost) || 0) - (parseFloat(rest.oldCost) || 0) 
+
+        const submissionData = rows.map(({ id, ...rest }) => ({
+            ...rest,
+            oldCost: parseFloat(rest.oldCost) || 0,
+            newCost: parseFloat(rest.newCost) || 0,
+            quantity: parseInt(rest.quantity) || 1,
+            impact: ((parseFloat(rest.newCost) || 0) - (parseFloat(rest.oldCost) || 0)) * (parseInt(rest.quantity) || 1)
         }));
 
         try {
-            // Retrieve token from localStorage
             const token = localStorage.getItem('token');
             const response = await fetch(`${API_BASE_URL}/bom-changes/saveAllJson`, {
                 method: 'POST',
@@ -1428,11 +1426,10 @@ const AddBOMFormView = ({ onNavigate, onDataUpdate }) => {
                 const errorText = await response.text();
                 throw new Error(`Submission failed: ${errorText}`);
             }
-            
+
             const savedRecords = await response.json();
             onDataUpdate(prev => [...savedRecords, ...prev]);
             onNavigate('dashboard');
-
         } catch (err) {
             setError(err.message);
             console.error(err);
@@ -1440,47 +1437,204 @@ const AddBOMFormView = ({ onNavigate, onDataUpdate }) => {
             setIsSubmitting(false);
         }
     };
+
     return (
         <div className="p-4 md:p-6">
             <div className="flex justify-between items-center mb-6 border-b pb-4">
                 <h1 className="text-2xl font-semibold text-gray-900">Add Multiple BOM Changes</h1>
-                <button onClick={() => onNavigate('dashboard')} className="flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors duration-200"><ArrowLeft size={16} className="mr-2" />Back to Dashboard</button>
+                <button
+                    onClick={() => onNavigate('dashboard')}
+                    className="flex items-center text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors duration-200"
+                >
+                    <ArrowLeft size={16} className="mr-2" />Back to Dashboard
+                </button>
             </div>
+
             <form onSubmit={handleSubmit}>
                 <div className="space-y-6">
                     {rows.map((row, index) => (
-                        <div key={row.id} className="bg-white rounded-lg p-4 border shadow-sm relative">
-                            <span className="absolute -top-3 -left-3 bg-blue-600 text-white rounded-full h-7 w-7 flex items-center justify-center text-sm font-bold">{index + 1}</span>
-                            {rows.length > 1 && <button type="button" onClick={() => setRows(rows.filter(r => r.id !== row.id))} className="absolute top-2 right-2 text-gray-400 hover:text-red-600 transition-colors duration-200"><Trash2 size={18} /></button>}
+                        <div
+                            key={row.id}
+                            className="bg-white rounded-lg p-6 border shadow-md relative"
+                        >
+                            <span className="absolute -top-3 -left-3 bg-blue-600 text-white rounded-full h-7 w-7 flex items-center justify-center text-sm font-bold">
+                                {index + 1}
+                            </span>
+                            {rows.length > 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => setRows(rows.filter(r => r.id !== row.id))}
+                                    className="absolute top-2 right-2 text-gray-400 hover:text-red-600 transition-colors duration-200"
+                                >
+                                    <Trash2 size={18} />
+                                </button>
+                            )}
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
-                                <div className="sm:col-span-1"><label className="block text-sm font-medium text-gray-700 mb-1">Part Name</label><input type="text" value={row.partName} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, partName: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">Part Number</label><input type="text" value={row.partNumber} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, partNumber: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">Model</label><input type="text" value={row.model} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, model: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
-                                <div className="sm:col-span-2 lg:col-span-3"><label className="block text-sm font-medium text-gray-700 mb-1">Supplier</label><input type="text" value={row.supplier} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, supplier: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">Old Cost</label><input type="number" value={row.oldCost} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, oldCost: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">New Cost</label><input type="number" value={row.newCost} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, newCost: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
+                                {/* Part Name */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Part Name</label>
+                                    <input
+                                        type="text"
+                                        value={row.partName}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, partName: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Part Number */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Part Number</label>
+                                    <input
+                                        type="text"
+                                        value={row.partNumber}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, partNumber: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Model */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Model</label>
+                                    <input
+                                        type="text"
+                                        value={row.model}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, model: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Supplier */}
+                                <div className="sm:col-span-2 lg:col-span-3">
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Supplier</label>
+                                    <input
+                                        type="text"
+                                        value={row.supplier}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, supplier: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Old Cost */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Old Cost</label>
+                                    <input
+                                        type="number"
+                                        step="0.01"
+                                        value={row.oldCost}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, oldCost: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* New Cost */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">New Cost</label>
+                                    <input
+                                        type="number"
+                                        step="0.01"
+                                        value={row.newCost}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, newCost: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Quantity */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                                    <input
+                                        type="number"
+                                        min="1"
+                                        value={row.quantity}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, quantity: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Effective Date */}
                                 <div className="relative">
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Effective Date</label>
                                     <Calendar className="w-4 h-4 absolute left-3 bottom-2.5 transform text-gray-400 pointer-events-none" />
-                                    <input type="date" value={row.effectiveDate} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, effectiveDate: e.target.value} : r))} required className="w-full text-sm pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"/>
+                                    <input
+                                        type="date"
+                                        value={row.effectiveDate}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, effectiveDate: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                                    />
                                 </div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">Department</label><input type="text" value={row.department} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, department: e.target.value} : r))} required className="w-full text-sm border-gray-300 rounded-md"/></div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">Change Type</label><select value={row.changeType} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, changeType: e.target.value} : r))} className="w-full text-sm border-gray-300 rounded-md">{BomChangeType.map(t => <option key={t} value={t}>{t}</option>)}</select></div>
-                                <div><label className="block text-sm font-medium text-gray-700 mb-1">Status</label><select value={row.status} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, status: e.target.value} : r))} className="w-full text-sm border-gray-300 rounded-md">{BomChangeStatus.map(s => <option key={s} value={s}>{s}</option>)}</select></div>
-                                <div className="sm:col-span-2 lg:col-span-3"><label className="block text-sm font-medium text-gray-700 mb-1">Remarks</label><input type="text" value={row.remarks} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, remarks: e.target.value} : r))} className="w-full text-sm border-gray-300 rounded-md"/></div>
+                                {/* Department */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                                    <input
+                                        type="text"
+                                        value={row.department}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, department: e.target.value } : r))}
+                                        required
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
+                                {/* Change Type */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Change Type</label>
+                                    <select
+                                        value={row.changeType}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, changeType: e.target.value } : r))}
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    >
+                                        {BomChangeType.map(t => <option key={t} value={t}>{t}</option>)}
+                                    </select>
+                                </div>
+                                {/* Status */}
+                                <div>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                                    <select
+                                        value={row.status}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, status: e.target.value } : r))}
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    >
+                                        {BomChangeStatus.map(s => <option key={s} value={s}>{s}</option>)}
+                                    </select>
+                                </div>
+                                {/* Remarks */}
+                                <div className="sm:col-span-2 lg:col-span-3">
+                                    <label className="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
+                                    <input
+                                        type="text"
+                                        value={row.remarks}
+                                        onChange={e => setRows(rows.map(r => r.id === row.id ? { ...r, remarks: e.target.value } : r))}
+                                        className="w-full text-sm border-gray-300 rounded-md"
+                                    />
+                                </div>
                             </div>
                         </div>
                     ))}
                 </div>
+
                 {error && <ErrorMessage message={error} />}
+
+                {/* Action buttons */}
                 <div className="mt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <button type="button" onClick={() => setRows([...rows, createNewRow()])} className="w-full sm:w-auto bg-green-100 text-green-800 hover:bg-green-200 text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-200"><Plus size={16} className="inline mr-2" />Add Another Row</button>
-                    <button type="submit" disabled={isSubmitting} className="w-full sm:w-auto flex items-center justify-center bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50"><ChevronsRight size={16} className="mr-2" />{isSubmitting ? 'Submitting...' : 'Submit All Changes'}</button>
+                    <button
+                        type="button"
+                        onClick={() => setRows([...rows, createNewRow()])}
+                        className="w-full sm:w-auto bg-green-100 text-green-800 hover:bg-green-200 text-sm font-semibold px-4 py-2 rounded-lg transition-colors duration-200"
+                    >
+                        <Plus size={16} className="inline mr-2" />Add Another Row
+                    </button>
+                    <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="w-full sm:w-auto flex items-center justify-center bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 disabled:opacity-50"
+                    >
+                        <ChevronsRight size={16} className="mr-2" />
+                        {isSubmitting ? 'Submitting...' : 'Submit All Changes'}
+                    </button>
                 </div>
             </form>
         </div>
     );
 };
+
 
 // --- Main Component for the "BOM Changes" Tab ---
 const BOMChangesTab = () => {
@@ -1609,15 +1763,15 @@ const ImportCostsDashboardView = ({ onNavigate, records, setRecords }) => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                 <div className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-blue-500">
                     <h3 className="text-gray-500 text-sm font-medium">Total Freight Cost</h3>
-                    <p className="text-3xl font-bold text-gray-800 mt-2">${filteredRecords.reduce((sum, r) => sum + r.freight, 0).toLocaleString()}</p>
+                    <p className="text-3xl font-bold text-gray-800 mt-2">₹{filteredRecords.reduce((sum, r) => sum + r.freight, 0).toLocaleString()}</p>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-green-500">
                     <h3 className="text-gray-500 text-sm font-medium">Total Customs Duty</h3>
-                    <p className="text-3xl font-bold text-gray-800 mt-2">${filteredRecords.reduce((sum, r) => sum + r.duty, 0).toLocaleString()}</p>
+                    <p className="text-3xl font-bold text-gray-800 mt-2">₹{filteredRecords.reduce((sum, r) => sum + r.duty, 0).toLocaleString()}</p>
                 </div>
                 <div className="bg-white p-6 rounded-lg shadow-sm border-l-4 border-yellow-500">
                     <h3 className="text-gray-500 text-sm font-medium">Total Insurance & Fees</h3>
-                    <p className="text-3xl font-bold text-gray-800 mt-2">${filteredRecords.reduce((sum, r) => sum + r.insurance, 0).toLocaleString()}</p>
+                    <p className="text-3xl font-bold text-gray-800 mt-2">₹{filteredRecords.reduce((sum, r) => sum + r.insurance, 0).toLocaleString()}</p>
                 </div>
             </div>
             <div className="bg-white rounded-lg shadow-sm">
@@ -1625,7 +1779,7 @@ const ImportCostsDashboardView = ({ onNavigate, records, setRecords }) => {
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[1000px]">
                         <thead className="bg-gray-200">
-                            <tr>{['SI.NO', 'Shipment ID', 'Date', 'Supplier', 'Model', 'Part Name', 'Freight', 'Duty', 'Insurance', 'Total Cost', 'Document'].map(h => <th key={h} className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">{h}</th>)}</tr>
+                            <tr>{['SI.NO', 'Shipment ID', 'Date', 'Supplier', 'Model', 'quantity','Part Name', 'Freight', 'Duty', 'Insurance', 'Total Cost', 'Document'].map(h => <th key={h} className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">{h}</th>)}</tr>
                         </thead>
                         <tbody>
                             {filteredRecords.map((r, index) => (
@@ -1635,11 +1789,12 @@ const ImportCostsDashboardView = ({ onNavigate, records, setRecords }) => {
                                     <td className="px-6 py-4">{r.date}</td>
                                     <td className="px-6 py-4">{r.supplier}</td>
                                     <td className="px-6 py-4">{r.model}</td>
+                                    <td className="px-6 py-4">{r.quantity}</td>
                                     <td className="px-6 py-4">{r.partName}</td>
-                                    <td className="px-6 py-4">${r.freight.toLocaleString()}</td>
-                                    <td className="px-6 py-4">${r.duty.toLocaleString()}</td>
-                                    <td className="px-6 py-4">${r.insurance.toLocaleString()}</td>
-                                    <td className="px-6 py-4 font-semibold">${(r.freight + r.duty + r.insurance).toLocaleString()}</td>
+                                    <td className="px-6 py-4">₹{r.freight.toLocaleString()}</td>
+                                    <td className="px-6 py-4">₹{r.duty.toLocaleString()}</td>
+                                    <td className="px-6 py-4">₹{r.insurance.toLocaleString()}</td>
+                                    <td className="px-6 py-4 font-semibold">₹{(r.freight + r.duty + r.insurance).toLocaleString()}</td>
                                     <td className="px-6 py-4">
                                         {r.document ? <button onClick={() => setViewingDoc(r.document)} className="text-blue-600 hover:underline text-xs flex items-center gap-1"><Eye size={14}/>View</button> : <span className="text-gray-400 text-xs">N/A</span>}
                                     </td>
@@ -1666,7 +1821,7 @@ const AddImportCostsView = ({ onNavigate, onDataUpdate }) => {
         e.preventDefault();
         setIsSubmitting(true);
         setError(null);
-        const submissionData = rows.map(({ id, ...rest }) => ({ ...rest, freight: +rest.freight || 0, duty: +rest.duty || 0, insurance: +rest.insurance || 0 }));
+        const submissionData = rows.map(({ id, ...rest }) => ({ ...rest, freight: +rest.freight || 0, duty: +rest.duty || 0, insurance: +rest.insurance || 0 ,quantity: parseInt(rest.quantity) || 1}));
         
         try {
             const token = localStorage.getItem('token');
@@ -1714,6 +1869,7 @@ const AddImportCostsView = ({ onNavigate, onDataUpdate }) => {
                                     <Calendar className="w-4 h-4 absolute left-3 bottom-2.5 transform text-gray-400 pointer-events-none" />
                                     <input type="date" value={row.date} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, date: e.target.value} : r))} required className="mt-1 w-full text-sm pl-10 pr-4 py-2 border border-gray-300 rounded-md"/>
                                 </div>
+                                 <div><label className="block text-xs font-medium text-gray-600">quantity</label><input type="text" value={row.quantity} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, quantity: e.target.value} : r))} required className="mt-1 w-full text-sm border-gray-300 rounded-md"/></div>
                                 <div><label className="block text-xs font-medium text-gray-600">Supplier</label><input type="text" value={row.supplier} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, supplier: e.target.value} : r))} required className="mt-1 w-full text-sm border-gray-300 rounded-md"/></div>
                                 <div><label className="block text-xs font-medium text-gray-600">Model</label><input type="text" value={row.model} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, model: e.target.value} : r))} required className="mt-1 w-full text-sm border-gray-300 rounded-md"/></div>
                                 <div><label className="block text-xs font-medium text-gray-600">Part Name</label><input type="text" value={row.partName} onChange={e => setRows(rows.map(r => r.id === row.id ? {...r, partName: e.target.value} : r))} required className="mt-1 w-full text-sm border-gray-300 rounded-md"/></div>
@@ -1925,7 +2081,7 @@ const generateReportContent = (reportData, reportType) => {
                 <h3>Summary</h3>
                 <p>Total Models Analyzed: ${reportData.length}</p>
                 <p>Total Changes: ${reportData.reduce((sum, item) => sum + item.changes, 0)}</p>
-                <p>Total Net Impact: $${reportData.reduce((sum, item) => sum + item.impact, 0).toFixed(2)}</p>
+                <p>Total Net Impact: ₹${reportData.reduce((sum, item) => sum + item.impact, 0).toFixed(2)}</p>
             </div>
             
             <h2>Detailed Breakdown</h2>
@@ -2186,7 +2342,7 @@ const ModelSummaryTab = ({ bomData }) => {
                     <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-orange-500">
                         <h3 className="text-sm font-medium text-gray-500">Net Impact</h3>
                         <p className={`text-2xl font-bold ${reportData.reduce((sum, item) => sum + item.impact, 0) >= 0 ? 'text-red-600' : 'text-green-600'}`}>
-                            ${reportData.reduce((sum, item) => sum + item.impact, 0).toFixed(2)}
+                            ₹{reportData.reduce((sum, item) => sum + item.impact, 0).toFixed(2)}
                         </p>
                     </div>
                 </div>
@@ -2396,7 +2552,7 @@ const ImpactSummaryTab = ({ bomData }) => {
                             <div>
                                 <h3 className="text-gray-500 text-sm">Cost Increases</h3>
                                 <p className="text-2xl font-bold text-gray-800 mt-1">
-                                    ${reportData.costIncrease.toFixed(2)}
+                                    ₹{reportData.costIncrease.toFixed(2)}
                                 </p>
                             </div>
                         </div>
@@ -2408,7 +2564,7 @@ const ImpactSummaryTab = ({ bomData }) => {
                             <div>
                                 <h3 className="text-gray-500 text-sm">Cost Decreases</h3>
                                 <p className="text-2xl font-bold text-gray-800 mt-1">
-                                    ${Math.abs(reportData.costDecrease).toFixed(2)}
+                                    ₹{Math.abs(reportData.costDecrease).toFixed(2)}
                                 </p>
                             </div>
                         </div>
@@ -2420,7 +2576,7 @@ const ImpactSummaryTab = ({ bomData }) => {
                             <div>
                                 <h3 className="text-gray-500 text-sm">Net Impact</h3>
                                 <p className={`text-2xl font-bold mt-1 ${reportData.totalImpact > 0 ? 'text-red-600' : 'text-green-600'}`}>
-                                    ${reportData.totalImpact.toFixed(2)}
+                                    ₹{reportData.totalImpact.toFixed(2)}
                                 </p>
                             </div>
                         </div>
@@ -2599,15 +2755,15 @@ const AnnualPurchaseValueEstimationTab = ({ bomData, importCostsData }) => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-green-500">
                     <h3 className="text-sm font-medium text-gray-500">Total Estimated Purchase Value</h3>
-                    <p className="text-2xl font-bold text-gray-900">${totalEstimatedValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                    <p className="text-2xl font-bold text-gray-900">₹{totalEstimatedValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
                 <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-blue-500">
                     <h3 className="text-sm font-medium text-gray-500">Total Base Cost Value</h3>
-                    <p className="text-2xl font-bold text-gray-900">${estimationData.reduce((sum, i) => sum + (i.baseCost * i.annualVolume), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                    <p className="text-2xl font-bold text-gray-900">₹{estimationData.reduce((sum, i) => sum + (i.baseCost * i.annualVolume), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
                  <div className="bg-white p-4 rounded-lg shadow-sm border-l-4 border-yellow-500">
                     <h3 className="text-sm font-medium text-gray-500">Total Import Cost Value</h3>
-                    <p className="text-2xl font-bold text-gray-900">${estimationData.reduce((sum, i) => sum + (i.importCost * i.annualVolume), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                    <p className="text-2xl font-bold text-gray-900">₹{estimationData.reduce((sum, i) => sum + (i.importCost * i.annualVolume), 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                 </div>
             </div>
 
@@ -2632,9 +2788,9 @@ const AnnualPurchaseValueEstimationTab = ({ bomData, importCostsData }) => {
                                     <td className="px-4 py-3 text-sm font-mono text-gray-600">{item.partNumber}</td>
                                     <td className="px-4 py-3 text-sm">{item.partName}</td>
                                     <td className="px-4 py-3 text-sm text-gray-500">{item.supplier}</td>
-                                    <td className="px-8 py-3 text-sm text-left">${item.baseCost.toFixed(2)}</td>
-                                    <td className="px-8 py-3 text-sm text-left">${item.importCost.toFixed(2)}</td>
-                                    <td className="px-8 py-3 text-sm font-bold text-left">${item.landedCost.toFixed(2)}</td>
+                                    <td className="px-8 py-3 text-sm text-left">₹{item.baseCost.toFixed(2)}</td>
+                                    <td className="px-8 py-3 text-sm text-left">₹{item.importCost.toFixed(2)}</td>
+                                    <td className="px-8 py-3 text-sm font-bold text-left">₹{item.landedCost.toFixed(2)}</td>
                                     <td className="px-8 py-3 text-sm" style={{width: '150px'}}>
                                         <input 
                                           type="number"
@@ -2643,7 +2799,7 @@ const AnnualPurchaseValueEstimationTab = ({ bomData, importCostsData }) => {
                                           className="w-full p-1 border-gray-300 rounded-md text-left"
                                         />
                                     </td>
-                                    <td className="px-4 py-3 text-sm font-bold text-blue-700 text-left">${item.annualValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                    <td className="px-4 py-3 text-sm font-bold text-blue-700 text-left">₹{item.annualValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -2760,7 +2916,7 @@ const MaterialCostDashboard = () => {
         {
             id: 'apv-estimation',
             label: 'APV Estimation',
-            icon: DollarSign,
+            icon: IndianRupeeIcon,
             component: <AnnualPurchaseValueEstimationTab bomData={bomData} importCostsData={importCostsData} />
         }
     ];
@@ -3090,20 +3246,38 @@ const renderSuppliers = () => {
           })}
         </nav>
 
-        User section
-        {!sidebarCollapsed && (
-          <div className="border-t border-gray-200 p-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-                <span className="text-gray-600 font-medium text-sm">JD</span>
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-gray-900 truncate">John Doe</p>
-                <p className="text-xs text-gray-500 truncate">Cost Analyst</p>
-              </div>
-            </div>
-          </div>
-        )}
+       {/* User section */}
+{!sidebarCollapsed && (
+  <div className="border-t border-gray-200 p-4">
+    <div className="flex items-center space-x-3">
+      {/* Optional Avatar */}
+      <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-white font-bold">
+        M
+      </div>
+
+      {/* Name & Role */}
+      <div className="flex flex-col">
+        <p className="text-sm font-semibold text-gray-900 truncate">DATA ANALYST</p>
+        <p className="text-xs text-gray-500">Role</p>
+      </div>
+    </div>
+
+    {/* Logout Button */}
+    <button
+      onClick={() => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("username");
+        localStorage.removeItem("role");
+        window.location.href = "/login";
+      }}
+      className="mt-4 w-full flex items-center justify-center space-x-2 bg-red-500 text-white text-sm py-2 px-3 rounded-md hover:bg-red-600 transition"
+    >
+      <LogOut className="w-4 h-4" />
+      <span>Logout</span>
+    </button>
+  </div>
+)}
+
       </div>
     </>
   );
@@ -3138,27 +3312,23 @@ const renderSuppliers = () => {
                     {activeTab === 'reports' && 'Generate and manage reports'}
                     {activeTab === 'suppliers' && 'Supplier management and performance'}
                   </p>
+                  
                 </div>
               </div>
-
-              <div className="flex items-center space-x-4">
-                
-                
-                <button className="p-2 rounded-md hover:bg-gray-100 relative">
-                  <Bell className="w-5 h-5 text-gray-600" />
-                  <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                </button>
-                
-                <select 
-                  value={dateRange} 
-                  onChange={(e) => setDateRange(e.target.value)}
-                  className="border border-gray-300 rounded-md px-3 py-2"
+              {/* Logout Button */}
+                <button
+                  onClick={() => {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("username");
+                    localStorage.removeItem("role");
+                    window.location.href = "/login";
+                  }}
+                  className="flex items-center space-x-2 bg-red-500 text-white text-sm py-2 px-3 rounded-md hover:bg-red-600 shadow-md"
                 >
-                  <option value="monthly">Monthly</option>
-                  <option value="quarterly">Quarterly</option>
-                  <option value="yearly">Yearly</option>
-                </select>
-              </div>
+                  <LogOut className="w-4 h-4" />
+                  <span>Logout</span>
+                </button>
+
             </div>
           </div>
         </div>
