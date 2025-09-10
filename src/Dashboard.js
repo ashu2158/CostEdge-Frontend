@@ -53,10 +53,10 @@ const Dashboard = () => {
         const response = await fetch('http://localhost:8080/api/milestones', {
           method: 'GET',
           headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}` // Add this line
-          }
-        });
+    "Authorization": `Bearer ${token}`,
+    "Content-Type": "application/json"
+  }
+});
         if (response.ok) {
           const data = await response.json();
           setProjectData(data);

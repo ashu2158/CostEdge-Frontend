@@ -52,15 +52,14 @@ const BOMChangesRFAPage = () => {
         status: newStatus,
         remarks: managerRemarks.trim() || bomChangeToUpdate.remarks
       };
-
+const token = localStorage.getItem("token");
       const response = await fetch(`http://localhost:8080/api/bom-changes/${bomChangeId}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`
-        },
-        body: JSON.stringify(updatedBomChange),
-      });
+       headers: {
+    "Authorization": `Bearer ${token}`,
+    "Content-Type": "application/json"
+  }
+});
 
       if (!response.ok) {
         const errorData = await response.text();
